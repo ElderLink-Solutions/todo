@@ -1,0 +1,44 @@
+// this is not Entity framework but similar ORM technology called Prisma. I have confortable with Entity Framework too.
+
+model TodoStatus {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  todos Todo[]
+}
+
+model Todo {
+  id          String             @id @default(uuid()) @db.Uuid
+  title       String
+  description String?
+  order       Int
+  isCompleted Boolean            @default(false) @map("is_completed")
+  typeId      Int
+  type        TodoTypeLookup     @relation(fields: [typeId], references: [id])
+  categoryId  Int
+  category    TodoCategoryLookup @relation(fields: [categoryId], references: [id])
+  priorityId  Int
+  priority    TodoPriorityLookup @relation(fields: [priorityId], references: [id])
+  statusId    Int
+  status      TodoStatus         @relation(fields: [statusId], references: [id])
+  endDate     DateTime           @map("end_date")
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @updatedAt @map("updated_at")
+  authorId    String             @map("author_id") @db.Uuid
+  author      User               @relation("Todo_author", fields: [authorId], references: [userId], onDelete: Cascade)
+  todoUsers   TodoUser[]
+
+  @@index([endDate])
+  @@map("todo")
+}
+
+model TodoUser {
+  todoId       String               @map("todo_id") @db.Uuid
+  userId       String               @map("user_id") @db.Uuid
+  permissionId Int
+  permission   TodoPermissionLookup @relation(fields: [permissionId], references: [id])
+  todo         Todo                 @relation(fields: [todoId], references: [id], onDelete: Cascade)
+  user         User                 @relation(fields: [userId], references: [userId], onDelete: Cascade)
+
+  @@id([todoId, userId])
+  @@map("todo_user")
+}

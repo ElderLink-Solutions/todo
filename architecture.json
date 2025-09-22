@@ -1,0 +1,63 @@
+{
+  "title": "13. Todo Feature",
+  "description": "A new feature to manage todos, with a dashboard widget, an overview widget, and a detailed page.",
+  "details": {
+    "goals": {
+      "primary": "To add new tasks and toggle their status between 'Pending' and 'Completed'.",
+      "clear_ownership": "Every to-do item has a single, unambiguous author. This simplifies accountability and management of the core data.",
+      "flexible_collaboration": "The many-to-many relationship for sharing is the right model. It allows an author to grant access to multiple users, and for users to be a part of multiple shared to-dos, without duplicating the to-do item itself.",
+      "granular_permissions": "You are establishing a clear distinction between users who can only view a to-do ('read-only') and those who can interact with it ('read/write'), which is crucial for effective collaboration.",
+      "sharing": "While the architecture is setup to allow for sharing, this is a future item"
+    },
+    "ui_components": [
+      {
+        "name": "TodoWidget",
+        "file": "src/app/dashboard/widgets/TodoWidget/TodoWidget.tsx",
+        "description": "A dashboard widget that provides a summary of the user's todos. This is the mid-level view."
+      },
+      {
+        "name": "OverviewWidget",
+        "file": "src/app/dashboard/widgets/OverviewWidget/OverviewWidget.tsx",
+        "description": "A summary widget for all widgets under apps/web/src/app/dashboard/widgets/*. Todo will be the first item and this is the highest level view."
+      },
+      {
+        "name": "TodosPage",
+        "file": "src/app/todos/page.tsx",
+        "description": "A detailed page for managing todos. This is the lowest-level view and will eventually offer advanced features like sharing."
+      }
+    ],
+    "api_endpoints": {
+      "get_todos": {
+        "endpoint": "/api/todos",
+        "method": "GET",
+        "description": "Retrieves all todos for the authenticated user.",
+        "authentication_required": true
+      },
+      "create_todo": {
+        "endpoint": "/api/todos",
+        "method": "POST",
+        "description": "Creates a new todo.",
+        "authentication_required": true
+      },
+      "update_todo": {
+        "endpoint": "/api/todos/{todoId}",
+        "method": "PUT",
+        "description": "Updates an existing todo identified by 'todoId'.",
+        "authentication_required": true
+      },
+      "delete_todo": {
+        "endpoint": "/api/todos/{todoId}",
+        "method": "DELETE",
+        "description": "Deletes a todo identified by 'todoId'.",
+        "authentication_required": true
+      }
+    },
+    "client_server_data_flow": {
+      "title": "Client-Server Data Management Strategy",
+      "backend": "Next.js API Routes will serve as the backend, handling business logic and direct database communication. They define the application's source of truth.",
+      "frontend": "TanStack Query will be used on the client-side to manage server state. It will handle all data fetching, caching, and synchronization from the API routes.",
+      "query_flow": "React components will use the 'useQuery' hook to request data. TanStack Query will return cached data if available and fresh, otherwise it will fetch from the corresponding Next.js API endpoint. Loading and error states will be managed by the hook.",
+      "mutation_flow": "Data creation, updates, and deletions will be handled by the 'useMutation' hook. After a mutation, TanStack Query will be configured to intelligently invalidate relevant cached queries to trigger refetches, ensuring the UI stays in sync with the backend."
+    }
+  }
+}
