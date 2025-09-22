@@ -22,6 +22,7 @@ The generated Prisma client is intended to be installed and used within the main
 ## Included Files
 
 - `architecture.json`: Architectural details and decisions.
-- `page.tsx`: Main UI component for displaying and managing todos.
+- `page.tsx`: Main UI component for displaying and managing todos. This represents where I was at around 1 hour. I did not take a screenshot at this point so the screenshot above is after I improved upon it a bit more.
+- `page-1hourPlus.tsx`: As it seemed weird to have a screenshot without the corresponding code, this is the latest version that is closer to a real robust feature.
 - `seed_todos.js`: Script for seeding the database with initial todo items.
 - `todo_schema.txt`: The Prisma schema used for database modeling.
